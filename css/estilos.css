@@ -1,154 +1,351 @@
 /* Paleta y variables de Recicla Fácil */
-:root 
-{
+:root {
   --verde-principal: #1b6b3a;
   --verde-oscuro: #124927;
-  --verde-claro: #eaf5ee;
-  --fondo-pagina: #f6f8f7;
+  --verde-claro: #dff3e7;
+  --fondo-pagina: #d7efe0;
+  --fondo-tarjeta: rgba(248, 253, 249, 0.94);
   --blanco: #ffffff;
-  --texto-principal: #1f2933;
-  --texto-suave: #52606d;
-  --borde: #d9e2ec;
+  --texto-principal: #15261c;
+  --texto-suave: #3d5a48;
+  --borde: #b5ddc4;
 }
 
 /* Desplazamiento suave y reinicio básico */
-html 
-{
+html {
   scroll-behavior: smooth;
 }
 
-* 
-{
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-body 
-{
+body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   background-color: var(--fondo-pagina);
+  background-image:
+    linear-gradient(160deg, rgba(215, 239, 224, 0.52) 0%, rgba(222, 242, 230, 0.60) 100%),
+    url("../img/fondo-eco.png");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  min-height: 100vh;
   color: var(--texto-principal);
   line-height: 1.6;
 }
 
-/* Encabezado y navegación fija */
-header 
-{
-  background-color: var(--verde-principal);
+/* Encabezado con logo y navegación fija */
+header {
+  background: linear-gradient(125deg, #0d381d 0%, var(--verde-principal) 60%, #278e4e 100%);
   color: var(--blanco);
-  padding: 1.5rem;
+  padding: 1.2rem 1.5rem;
+  border-bottom: 3px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 6px 18px rgba(15, 61, 32, 0.16);
 }
 
-header h1 
-{
-  font-size: 1.85rem;
-  margin-bottom: 0.25rem;
+.contenedor-header {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  flex-wrap: wrap;
 }
 
-header p 
-{
-  color: var(--verde-claro);
+.logo-header {
+  width: 86px;
+  height: 86px;
+  max-width: 86px;
+  object-fit: contain;
+  background-color: #fbfdfb;
+  padding: 6px;
+  border-radius: 16px;
+  border: 2px solid rgba(234, 245, 238, 0.85);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.24);
+  flex-shrink: 0;
+}
+
+.texto-header h1 {
+  font-size: 2.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  margin-bottom: 0.3rem;
+}
+
+.texto-header p {
+  color: #daf2e3;
   font-size: 0.95rem;
+  font-weight: 500;
+  padding-left: 0.65rem;
+  border-left: 3px solid #7ce0a1;
 }
 
-nav 
-{
-  background-color: var(--verde-oscuro);
+nav {
+  background: linear-gradient(90deg, #0f3d20 0%, #16542e 100%);
   padding: 0.85rem 1.5rem;
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
 }
 
-nav ul 
-{
+nav ul {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 1.5rem;
+  gap: 1.25rem;
+  max-width: 1100px;
+  margin: 0 auto;
 }
 
-nav a 
-{
+nav a {
   color: var(--blanco);
   text-decoration: none;
   font-weight: 600;
-  padding: 0.35rem 0.6rem;
-  border-radius: 6px;
-  transition: background-color 0.2s ease;
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
-nav a:hover 
-{
+nav a:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  transform: translateY(-1px);
+}
+
+nav a.activo {
   background-color: var(--verde-principal);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2), inset 0 -3px 0 #89e6ab;
 }
 
 /* Contenedor principal */
-main 
-{
+main {
   max-width: 1100px;
   margin: 2rem auto;
   padding: 0 1.25rem;
   display: grid;
-  gap: 3rem;
+  gap: 2rem;
 }
 
 /* Espacios diferenciados por sección */
 section,
-aside 
-{
-  background-color: var(--blanco);
+aside {
+  background-color: var(--fondo-tarjeta);
   border: 1px solid var(--borde);
-  border-radius: 12px;
+  border-top: 4px solid var(--verde-principal);
+  border-radius: 16px;
   padding: 2.25rem;
-  margin-bottom: 2.5rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-  scroll-margin-top: 4.5rem;
+  box-shadow: 0 10px 24px rgba(18, 73, 39, 0.11);
+  scroll-margin-top: 5rem;
 }
 
-h2 
-{
-  color: var(--verde-principal);
-  margin-bottom: 1rem;
-  font-size: 1.4rem;
-  border-bottom: 2px solid var(--verde-claro);
-  padding-bottom: 0.5rem;
-}
-
-/* Tabla de indicadores / contenedores */
-table 
-{
+/* Encuadre y centrado cómodo al seleccionar Inicio */
+#inicio {
+  max-width: 840px;
   width: 100%;
-  border-collapse: collapse;
-  margin-top: 1rem;
+  margin-inline: auto;
+  text-align: center;
 }
 
-th,
-td 
-{
-  border: 1px solid var(--borde);
-  padding: 0.75rem 0.85rem;
+#inicio .tarjeta-caneca,
+#inicio .tarjeta-caneca ul {
   text-align: left;
 }
 
-th 
-{
-  background-color: var(--verde-claro);
+#inicio .botones-caneca {
+  justify-content: center;
+}
+
+/* Resumen rápido en Inicio */
+.resumen-inicio {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.85rem;
+  margin: 1.15rem 0 1.5rem;
+  text-align: left;
+}
+
+.item-resumen {
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  box-shadow: 0 3px 10px rgba(18, 73, 39, 0.05);
+  display: grid;
+  gap: 0.2rem;
+}
+
+.item-resumen strong {
+  color: var(--verde-oscuro);
+  font-size: 0.95rem;
+}
+
+.item-resumen span {
+  color: var(--texto-suave);
+  font-size: 0.86rem;
+}
+
+h2 {
+  color: var(--verde-oscuro);
+  margin-bottom: 1rem;
+  font-size: 1.48rem;
+  font-weight: 800;
+  border-bottom: 2px solid var(--verde-claro);
+  padding-bottom: 0.55rem;
+}
+
+h3 {
+  color: var(--verde-principal);
+  margin-top: 1.25rem;
+  margin-bottom: 0.4rem;
+  font-size: 1.15rem;
+}
+
+/* KPIs y gráfico en Indicadores */
+.grid-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.tarjeta-kpi {
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-top: 4px solid var(--verde-principal);
+  border-radius: 12px;
+  padding: 1.1rem 1.2rem;
+  box-shadow: 0 4px 12px rgba(18, 73, 39, 0.06);
+  display: grid;
+  gap: 0.35rem;
+  text-align: center;
+}
+
+.etiqueta-kpi {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--texto-suave);
+}
+
+.valor-kpi {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--verde-oscuro);
+  line-height: 1.15;
+}
+
+.bloque-grafico {
+  margin-top: 1.4rem;
+  padding: 1.3rem 1.4rem;
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  box-shadow: 0 5px 14px rgba(18, 73, 39, 0.06);
+  text-align: left;
+}
+
+.bloque-grafico h3 {
+  margin-top: 0;
+  margin-bottom: 0.25rem;
   color: var(--verde-oscuro);
 }
 
+.canvas-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 0.65rem;
+}
+
+#graficoTendencia {
+  width: 100%;
+  max-width: 100%;
+  height: 230px;
+  display: block;
+  background-color: #fbfdfb;
+  border: 1px solid var(--verde-claro);
+  border-radius: 10px;
+}
+
+/* Tabla de indicadores / contenedores */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 1.4rem;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  background-color: var(--blanco);
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--borde);
+  padding: 0.85rem 1rem;
+  text-align: left;
+}
+
+th {
+  background: linear-gradient(180deg, #e3f5ea 0%, #d0ebd9 100%);
+  color: var(--verde-oscuro);
+  font-weight: 700;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr {
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+tbody tr:hover {
+  background-color: #eef9f2;
+}
+
+/* Barra visual dentro de la columna Nivel de Llenado (%) */
+.barra-llenado-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.barra-llenado-fondo {
+  flex: 1;
+  min-width: 70px;
+  height: 11px;
+  background-color: #e4f2e9;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--borde);
+}
+
+.barra-llenado-relleno {
+  height: 100%;
+  background: linear-gradient(90deg, var(--verde-principal), #299452);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.texto-porcentaje {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--verde-oscuro);
+  white-space: nowrap;
+}
+
 /* Formulario */
-form 
-{
+form {
   display: grid;
   gap: 1rem;
   margin-top: 1rem;
 }
 
-label 
-{
+label {
   font-weight: 600;
   display: block;
   margin-bottom: 0.3rem;
@@ -156,120 +353,407 @@ label
 
 input,
 select,
-button 
-{
+textarea,
+button {
   width: 100%;
   padding: 0.7rem 0.85rem;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 1rem;
+  font-family: inherit;
 }
 
 input,
-select 
-{
+select,
+textarea {
   border: 1px solid var(--borde);
   background-color: var(--blanco);
+  color: var(--texto-principal);
 }
 
-button 
-{
-  background-color: var(--verde-principal);
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+button {
+  background: linear-gradient(135deg, var(--verde-principal), #238447);
   color: var(--blanco);
   border: none;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   margin-top: 0.5rem;
-  transition: background-color 0.2s ease;
+  box-shadow: 0 4px 10px rgba(27, 107, 58, 0.2);
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
 }
 
-button:hover 
-{
-  background-color: var(--verde-oscuro);
+button:hover {
+  background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-principal));
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(18, 73, 39, 0.25);
+}
+
+#respuesta-contacto {
+  margin-top: 1.15rem;
 }
 
 /* Pie de página */
-footer 
-{
+footer {
   text-align: center;
   padding: 1.75rem;
   color: var(--texto-suave);
   font-size: 0.9rem;
   border-top: 1px solid var(--borde);
-  background-color: var(--blanco);
+  background-color: var(--fondo-tarjeta);
   margin-top: 3rem;
 }
 
-/* Diseño adaptable en pantallas medianas y grandes */
-@media (min-width: 768px) 
-{
-  main {
-    grid-template-columns: 2fr 1fr;
-    align-items: start;
-  }
-  /* Control de vistas tipo aplicación */
-.oculto 
-{
+/* Control de vistas tipo aplicación */
+.oculto {
   display: none !important;
 }
 
-nav a.activo 
-{
-  background-color: var(--verde-principal);
-  box-shadow: inset 0 -3px 0 var(--blanco);
-}
-
-/* Hace que la vista activa ocupe todo el ancho disponible */
-@media (min-width: 768px) 
-{
-  main 
-  {
-    grid-template-columns: 1fr;
-  }
-}
 /* Guía interactiva de canecas en Inicio */
 .botones-caneca {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin: 1rem 0;
+  gap: 0.8rem;
+  margin: 1.1rem 0;
 }
 
-.btn-caneca 
-{
+.btn-caneca {
   width: auto;
   margin-top: 0;
-  padding: 0.55rem 1rem;
-  background-color: var(--verde-claro);
+  padding: 0.6rem 1.15rem;
+  border-radius: 999px;
+  background: var(--blanco);
   color: var(--verde-oscuro);
-  border: 1px solid var(--verde-principal);
+  border: 2px solid var(--verde-principal);
+  box-shadow: 0 3px 8px rgba(18, 73, 39, 0.08);
+}
+
+.btn-caneca[data-caneca="verde"],
+.btn-caneca[data-respuesta="verde"] {
+  border-color: #1e7e43;
+}
+
+.btn-caneca[data-caneca="negro"],
+.btn-caneca[data-respuesta="negro"] {
+  border-color: #2b343b;
+  color: #1f262b;
+}
+
+.btn-caneca[data-caneca="blanco"],
+.btn-caneca[data-respuesta="blanco"] {
+  border-color: #5d7366;
+  color: #28382e;
 }
 
 .btn-caneca:hover,
-.btn-caneca.activa 
-{
-  background-color: var(--verde-principal);
+.btn-caneca.activa {
+  background: linear-gradient(135deg, var(--verde-principal), #258a4b);
   color: var(--blanco);
+  border-color: transparent;
 }
 
-.tarjeta-caneca 
-{
-  background-color: var(--fondo-pagina);
-  border-left: 4px solid var(--verde-principal);
-  border-radius: 8px;
-  padding: 1rem 1.25rem;
+.tarjeta-caneca {
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-left: 5px solid var(--verde-principal);
+  border-radius: 12px;
+  padding: 1.1rem 1.35rem;
   margin-top: 0.75rem;
+  box-shadow: 0 4px 12px rgba(18, 73, 39, 0.06);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
-.tarjeta-caneca h4 
-{
+.tarjeta-caneca h4 {
   color: var(--verde-oscuro);
   margin-bottom: 0.35rem;
+  font-size: 1.05rem;
 }
 
-.tarjeta-caneca ul 
-{
+.tarjeta-caneca ul {
   margin-top: 0.5rem;
   padding-left: 1.25rem;
 }
 
+.img-portada {
+  width: 100%;
+  max-width: 250px;
+  height: auto;
+  display: block;
+  margin: 14px auto;
+  border-radius: 14px;
+  box-shadow: 0 8px 18px rgba(18, 73, 39, 0.14);
+}
+
+/* Secciones informativas adicionales */
+.grid-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.1rem;
+  margin-top: 1.25rem;
+}
+
+.tarjeta-info {
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-left: 4px solid var(--verde-principal);
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  box-shadow: 0 4px 12px rgba(18, 73, 39, 0.06);
+  text-align: left;
+}
+
+.tarjeta-info h3 {
+  margin-top: 0;
+  margin-bottom: 0.45rem;
+  color: var(--verde-oscuro);
+  font-size: 1.05rem;
+}
+
+.tarjeta-info p {
+  color: var(--texto-suave);
+  font-size: 0.94rem;
+}
+
+/* Diferenciación visual entre Buenas Prácticas e Impacto */
+.tarjeta-paso {
+  position: relative;
+  padding-top: 1.35rem;
+}
+
+.paso-numero {
+  display: inline-block;
+  background: var(--verde-claro);
+  color: var(--verde-oscuro);
+  font-weight: 800;
+  font-size: 0.8rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--borde);
+  margin-bottom: 0.5rem;
+}
+
+.banner-impacto {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  background: var(--verde-claro);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin-top: 1rem;
+}
+
+.img-impacto {
+  width: 170px;
+  min-width: 170px;
+  max-width: 170px;
+  height: 115px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(18, 73, 39, 0.14);
+  flex-shrink: 0;
+}
+
+.banner-impacto p {
+  flex: 1;
+  min-width: 0;
+  color: var(--texto-principal);
+  font-size: 0.96rem;
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 600px) {
+  .banner-impacto {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .img-impacto {
+    width: 100%;
+    min-width: 0;
+    max-width: 240px;
+    height: auto;
+  }
+}
+
+/* Sección: ¿Dónde encontrar las canecas y cómo utilizarlas? */
+.grid-puntos-uso {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.3rem;
+  margin-top: 1.25rem;
+}
+
+.bloque-puntos,
+.bloque-uso {
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 1.3rem 1.4rem;
+  box-shadow: 0 5px 14px rgba(18, 73, 39, 0.06);
+  text-align: left;
+}
+
+.bloque-puntos {
+  border-top: 4px solid #238447;
+}
+
+.bloque-uso {
+  border-top: 4px solid var(--verde-oscuro);
+}
+
+.bloque-puntos h3,
+.bloque-uso h3 {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  color: var(--verde-oscuro);
+}
+
+.subtexto-bloque {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  margin-bottom: 0.85rem;
+}
+
+.lista-puntos,
+.lista-uso {
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.lista-puntos li,
+.lista-uso li {
+  color: var(--texto-principal);
+  font-size: 0.95rem;
+}
+
+.lista-puntos strong,
+.lista-uso strong {
+  color: var(--verde-oscuro);
+}
+
+/* Simulador de canecas en Indicadores */
+.simulador-canecas {
+  margin-top: 1.5rem;
+  padding: 1.35rem;
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  box-shadow: 0 5px 14px rgba(18, 73, 39, 0.06);
+  text-align: left;
+}
+
+.simulador-canecas h3 {
+  margin-top: 0;
+  margin-bottom: 0.35rem;
+  color: var(--verde-oscuro);
+}
+
+.controles-simulador {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.campo-simulador select {
+  margin-top: 0.25rem;
+}
+
+.acciones-simulador {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+.acciones-simulador button {
+  width: auto;
+  margin-top: 0;
+}
+
+.estado-badge {
+  display: inline-block;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.estado-operativo {
+  background-color: #e3f5ea;
+  color: #124927;
+  border: 1px solid #9fd4b4;
+}
+
+.estado-alerta {
+  background-color: #fdecea;
+  color: #991b1b;
+  border: 1px solid #f5b5b0;
+}
+
+/* Simulador / Reto rápido */
+.panel-reto {
+  margin-top: 1.25rem;
+  padding: 1.35rem;
+  border-radius: 14px;
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  box-shadow: 0 6px 16px rgba(18, 73, 39, 0.07);
+  display: grid;
+  gap: 0.95rem;
+}
+
+.barra-puntaje {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  background: linear-gradient(90deg, #dcf3e5 0%, #c9ebd6 100%);
+  color: var(--verde-oscuro);
+  padding: 0.75rem 1.1rem;
+  border-radius: 10px;
+  font-weight: 700;
+  border: 1px solid #a9d6ba;
+}
+
+.etiqueta-residuo {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--texto-suave);
+  font-weight: 700;
+}
+
+#residuo-actual {
+  color: var(--verde-oscuro);
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.tarjeta-caneca.reto-acierto {
+  background-color: #e6f7ec;
+  border-left-color: #1b6b3a;
+}
+
+.tarjeta-caneca.reto-error {
+  background-color: #fdecea;
+  border-left-color: #b42318;
+}
+
+.btn-secundario {
+  width: auto;
+  justify-self: start;
+  background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-principal));
+}
+
+@media (min-width: 768px) {
+  main {
+    grid-template-columns: 1fr;
+  }
 }
