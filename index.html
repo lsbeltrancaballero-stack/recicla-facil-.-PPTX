@@ -9,17 +9,26 @@
 <body>
 
   <!-- Componente: Encabezado principal -->
-  <header>
-    <h1>Recicla Fácil</h1>
-    <p>Sistema inteligente de clasificación y monitoreo de residuos sólidos</p>
+  <header class="encabezado-logo">
+    <div class="contenedor-header">
+      <img src="img/logo.jpeg" alt="Logo Recicla Fácil: Separa, Recicla, Cuida el planeta" class="logo-header">
+      <div class="texto-header">
+        <h1>Recicla Fácil</h1>
+        <p>Clasificación de residuos y monitoreo de puntos ecológicos</p>
+      </div>
+    </div>
   </header>
 
   <!-- Componente: Menú de navegación -->
   <nav aria-label="Navegación principal">
     <ul>
       <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#buenas-practicas">Buenas Prácticas</a></li>
+      <li><a href="#impacto">Impacto Ambiental</a></li>
+      <li><a href="#ubicacion-uso">Puntos y Uso</a></li>
       <li><a href="#indicadores">Indicadores</a></li>
-      <li><a href="#registro">Registro de Residuos</a></li>
+      <li><a href="#reto">Reto Rápido</a></li>
+      <li><a href="#contacto">Contacto</a></li>
     </ul>
   </nav>
 
@@ -29,86 +38,334 @@
     <!-- Vista 1: Inicio -->
     <section id="inicio">
       <h2>Bienvenido a Recicla Fácil</h2>
-      <p>Plataforma para monitorear puntos ecológicos, consultar niveles de llenado y registrar depósitos de residuos aprovechables y no aprovechables.</p>
+      <p>Plataforma para monitorear puntos ecológicos, consultar niveles de llenado y aprender a separar residuos aprovechables, no aprovechables y orgánicos.</p>
+
+      <div class="resumen-inicio">
+        <div class="item-resumen">
+          <strong>Puntos ecológicos</strong>
+          <span>3 puntos activos en monitoreo</span>
+        </div>
+        <div class="item-resumen">
+          <strong>Niveles de llenado</strong>
+          <span>40% a 90% · 1 alerta activa</span>
+        </div>
+        <div class="item-resumen">
+          <strong>3 tipos de residuos</strong>
+          <span>Orgánicos · No aprovechables · Aprovechables</span>
+        </div>
+      </div>
 
       <h3>Guía interactiva de separación por caneca</h3>
       <p>Selecciona un color para ver qué residuos corresponden:</p>
-
+      <img src="img/canecas-portada.png" alt="Canecas verde, negra y blanca para separación de residuos" class="img-portada">
       <div class="botones-caneca">
-        <button type="button" class="btn-caneca activa" data-caneca="blanco">Caneca Blanca</button>
+        <button type="button" class="btn-caneca activa" data-caneca="verde">Caneca Verde</button>
         <button type="button" class="btn-caneca" data-caneca="negro">Caneca Negra</button>
-        <button type="button" class="btn-caneca" data-caneca="verde">Caneca Verde</button>
+        <button type="button" class="btn-caneca" data-caneca="blanco">Caneca Blanca</button>
       </div>
 
       <div id="detalle-caneca" class="tarjeta-caneca">
-        <h4 id="titulo-caneca">Residuos aprovechables (Blanco)</h4>
-        <p id="descripcion-caneca">Materiales limpios y secos que pueden reincorporarse a procesos productivos.</p>
+        <h4 id="titulo-caneca">Residuos orgánicos aprovechables (Verde)</h4>
+        <p id="descripcion-caneca">Residuos biodegradables que pueden transformarse en abono o compostaje.</p>
         <ul id="lista-caneca">
-          <li>Plástico (botellas PET, envases limpios).</li>
-          <li>Vidrio, metales, papel y cartón secos.</li>
-          <li>Evita depositar residuos húmedos o con restos de comida.</li>
+          <li>Restos de comida cruda o cocinada (sin exceso de grasa).</li>
+          <li>Cáscaras de frutas, verduras y borra de café.</li>
+          <li>Hojarasca, ramas pequeñas y residuos de poda.</li>
         </ul>
       </div>
     </section>
+
+    <!-- Vista: Buenas prácticas de separación -->
+    <section id="buenas-practicas">
+      <h2>Buenas Prácticas de Preparación</h2>
+      <p>Separar bien empieza antes de depositar el residuo en la caneca. Con pasos sencillos evitas contaminar materiales aprovechables y facilitas su reciclaje.</p>
+
+      <div class="grid-info">
+        <article class="tarjeta-info tarjeta-paso">
+          <span class="paso-numero">01</span>
+          <h3>Limpia y escurre envases</h3>
+          <p>Enjuaga botellas plásticas, latas y frascos con un poco de agua usada y déjalos escurrir para evitar malos olores y humedad en el papel o cartón.</p>
+        </article>
+
+        <article class="tarjeta-info tarjeta-paso">
+          <span class="paso-numero">02</span>
+          <h3>Reduce el volumen</h3>
+          <p>Aplasta botellas PET, dobla cajas de cartón y compacta empaques limpios para aprovechar mejor el espacio en los puntos ecológicos.</p>
+        </article>
+
+        <article class="tarjeta-info tarjeta-paso">
+          <span class="paso-numero">03</span>
+          <h3>Evita mezclar residuos húmedos</h3>
+          <p>Mantén residuos orgánicos o líquidos lejos de papel, cartón y textiles limpios; una vez contaminados, pierden su valor de aprovechamiento.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Vista: Impacto ambiental del reciclaje -->
+    <section id="impacto">
+      <h2>Impacto Ambiental del Reciclaje</h2>
+
+      <div class="banner-impacto">
+        <img src="img/dia-mundial-del-reciclaje.jpg" alt="Manos sosteniendo el planeta con símbolo de reciclaje" class="img-impacto">
+        <p>Cada decisión diaria en casa, en la oficina o en un punto ecológico suma para disminuir la presión sobre los recursos naturales y extender la vida útil de los rellenos sanitarios.</p>
+      </div>
+
+      <div class="grid-info">
+        <article class="tarjeta-info">
+          <h3>Ahorro de recursos naturales</h3>
+          <p>Reciclar metales, vidrio, papel y ciertos plásticos reduce la extracción de materias primas vírgenes y el consumo de agua y energía en los procesos industriales.</p>
+        </article>
+
+        <article class="tarjeta-info">
+          <h3>Menos residuos a disposición final</h3>
+          <p>Separar orgánicos para compostaje y aprovechar materiales reciclables disminuye el volumen de basura que llega a los rellenos sanitarios y reduce emisiones asociadas.</p>
+        </article>
+
+        <article class="tarjeta-info">
+          <h3>Economía circular local</h3>
+          <p>Clasificar correctamente facilita el trabajo de recicladores y gestores ambientales, reincorporando materiales al ciclo productivo como nuevos insumos.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Vista: Ubicación de canecas y guía de uso -->
+    <section id="ubicacion-uso">
+      <h2>¿Dónde Encontrar las Canecas y Cómo Utilizarlas?</h2>
+      <p>Ubica los puntos ecológicos en La Candelaria / Centro de Bogotá y conoce cómo depositar tus residuos mientras nuestro sistema IoT e IA apoya la clasificación y el monitoreo.</p>
+
+      <div class="grid-puntos-uso">
+        <article class="bloque-puntos">
+          <h3>¿Dónde encontrar las canecas?</h3>
+          <p class="subtexto-bloque">Cada punto ecológico reúne las 3 canecas juntas (Verde, Negra y Blanca) con sensores y visión por IA para que separes en un solo lugar sin desplazarte a otros puntos:</p>
+          <ul class="lista-puntos">
+            <li>
+              <strong>Punto Ecológico 01 (La Candelaria — Corredor Universitario y Cultural):</strong> estación completa con las 3 canecas en zona de alto flujo estudiantil y peatonal.
+            </li>
+            <li>
+              <strong>Punto Ecológico 02 (Centro / La Candelaria — Sector Oficinas y Trámite):</strong> estación completa con las 3 canecas cerca de edificios administrativos y espacios de trabajo.
+            </li>
+            <li>
+              <strong>Punto Ecológico 03 (La Candelaria — Plazoleta y Zona de Cafés):</strong> estación completa con las 3 canecas en área de consumo y descanso (revisa el nivel de llenado antes de depositar).
+            </li>
+          </ul>
+        </article>
+
+        <article class="bloque-uso">
+          <h3>¿Cómo utilizarlas correctamente?</h3>
+          <ol class="lista-uso">
+            <li><strong>Acércate a cualquier estación:</strong> cada punto tiene las 3 canecas juntas; si dudas o el residuo llega sin separar, nuestro sistema de visión por IA y sensores apoya su identificación y clasificación en tiempo real.</li>
+            <li><strong>Verifica el estado de llenado:</strong> consulta o mira si el contenedor está operativo o en alerta para evitar depositar en un punto saturado.</li>
+            <li><strong>Deposita el residuo sin obstruir sensores ni cámara:</strong> introduce el desecho con cuidado para que los sensores IoT registren peso y volumen y la cámara capture la imagen correctamente.</li>
+            <li><strong>Registro automático y soporte:</strong> cada depósito queda trazado en la base de datos para reportes y alertas; si notas alguna falla física o de red, se gestiona por soporte técnico.</li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
     <!-- Vista 2: Tabla de indicadores -->
     <section id="indicadores">
       <h2>Indicadores de Recolección</h2>
+
+      <!-- Tarjetas KPI -->
+      <div class="grid-kpis">
+        <div class="tarjeta-kpi">
+          <span class="etiqueta-kpi">Total Reciclado</span>
+          <strong class="valor-kpi">1,240 kg</strong>
+        </div>
+
+        <div class="tarjeta-kpi">
+          <span class="etiqueta-kpi">Contenedores Activos</span>
+          <strong class="valor-kpi">12</strong>
+        </div>
+
+        <div class="tarjeta-kpi">
+          <span class="etiqueta-kpi">Clasificación Correcta</span>
+          <strong class="valor-kpi">94%</strong>
+        </div>
+      </div>
+
+      <!-- Gráfico de tendencia -->
+      <div class="bloque-grafico">
+        <h3>Tendencia de Recolección (Gráfico)</h3>
+        <p class="subtexto-bloque">Comparativa mensual de residuos aprovechables y recolección en puntos activos.</p>
+        <div class="canvas-wrapper">
+          <canvas id="graficoTendencia" width="760" height="230"></canvas>
+        </div>
+      </div>
+
+      <!-- Tabla de estado de canecas -->
       <table>
         <thead>
           <tr>
-            <th>Contenedor</th>
-            <th>Material Principal</th>
+            <th>Caneca</th>
+            <th>Tipo de Residuo</th>
             <th>Nivel de Llenado (%)</th>
             <th>Estado</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Punto Ecológico 01</td>
-            <td>Plástico PET</td>
-            <td>75%</td>
+            <td>Caneca Verde</td>
+            <td>Orgánicos aprovechables</td>
+            <td>
+              <div class="barra-llenado-wrap">
+                <div class="barra-llenado-fondo">
+                  <div class="barra-llenado-relleno" style="width: 75%;"></div>
+                </div>
+                <span class="texto-porcentaje">75%</span>
+              </div>
+            </td>
             <td>Operativo</td>
           </tr>
           <tr>
-            <td>Punto Ecológico 02</td>
-            <td>Cartón y Papel</td>
-            <td>40%</td>
+            <td>Caneca Negra</td>
+            <td>No aprovechables</td>
+            <td>
+              <div class="barra-llenado-wrap">
+                <div class="barra-llenado-fondo">
+                  <div class="barra-llenado-relleno" style="width: 40%;"></div>
+                </div>
+                <span class="texto-porcentaje">40%</span>
+              </div>
+            </td>
             <td>Operativo</td>
           </tr>
           <tr>
-            <td>Punto Ecológico 03</td>
-            <td>Vidrio</td>
-            <td>90%</td>
+            <td>Caneca Blanca</td>
+            <td>Aprovechables (plástico, cartón, papel, vidrio, metal)</td>
+            <td>
+              <div class="barra-llenado-wrap">
+                <div class="barra-llenado-fondo">
+                  <div class="barra-llenado-relleno" style="width: 90%;"></div>
+                </div>
+                <span class="texto-porcentaje">90%</span>
+              </div>
+            </td>
             <td>Alerta de recolección</td>
           </tr>
         </tbody>
       </table>
+
+      <div class="simulador-canecas">
+        <h3>Simulador de Monitoreo y Llenado</h3>
+        <p class="subtexto-bloque">Simula el ingreso de residuos o la recolección en cada caneca para ver cómo cambian el porcentaje y el estado.</p>
+
+        <div class="controles-simulador">
+          <div class="campo-simulador">
+            <label for="sim-punto">Caneca</label>
+            <select id="sim-punto">
+              <option value="0">Caneca Verde (Orgánicos)</option>
+              <option value="1">Caneca Negra (No aprovechables)</option>
+              <option value="2">Caneca Blanca (Aprovechables)</option>
+            </select>
+          </div>
+
+          <div class="campo-simulador">
+            <label for="sim-evento">Evento del sistema</label>
+            <select id="sim-evento">
+              <option value="organico">Ingreso de residuo orgánico (+10%)</option>
+              <option value="no-aprovechable">Ingreso de residuo no aprovechable (+8%)</option>
+              <option value="aprovechable">Ingreso de residuo aprovechable (+15%)</option>
+              <option value="recolectar">Vaciar / recolectar caneca (0%)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="acciones-simulador">
+          <button type="button" id="btn-simular-evento">Simular evento</button>
+          <button type="button" id="btn-reset-indicadores" class="btn-secundario">Restablecer datos</button>
+        </div>
+
+        <div id="log-simulador" class="tarjeta-caneca">
+          <p id="texto-log-simulador">Selecciona una caneca y un evento para probar cómo responde el indicador.</p>
+        </div>
+      </div>
     </section>
 
-    <!-- Vista 3: Formulario principal con validación nativa -->
-    <section id="registro">
-      <h2>Registro de Depósito de Residuos</h2>
-      <form action="#" method="post">
-        <label for="correo">Correo del usuario:</label>
-        <input type="email" id="correo" name="correo" required placeholder="usuario@correo.com">
+    <!-- Vista 3: Simulador / Reto rápido -->
+    <section id="reto">
+      <h2>Reto Rápido: ¿En qué caneca va?</h2>
+      <p>Pon a prueba lo que aprendiste: elige la caneca correcta para cada residuo y suma puntos.</p>
+      <img src="img/reto-reciclaje.png" alt="Ilustración de reciclaje y cuidado del planeta para el reto rápido" class="img-portada">
 
-        <label for="material">Tipo de material:</label>
-        <select id="material" name="material" required>
-          <option value="">Seleccione un material</option>
-          <option value="plastico">Plástico</option>
-          <option value="carton">Cartón y Papel</option>
-          <option value="vidrio">Vidrio</option>
-          <option value="metal">Metal</option>
-        </select>
+      <div class="panel-reto">
+        <div class="barra-puntaje">
+          <span>Puntaje: <strong id="puntaje-reto">0</strong></span>
+          <span>Ronda: <strong id="ronda-reto">1</strong></span>
+        </div>
 
-        <label for="peso">Peso aproximado (kg):</label>
-        <input type="number" id="peso" name="peso" min="0.1" max="50" step="0.1" required>
+        <p class="etiqueta-residuo">Residuo actual:</p>
+        <h3 id="residuo-actual">Cáscaras de frutas y verduras</h3>
 
-        <label for="fecha">Fecha de registro:</label>
-        <input type="date" id="fecha" name="fecha" required>
+        <div class="botones-caneca botones-reto">
+          <button type="button" class="btn-caneca" data-respuesta="verde">Caneca Verde</button>
+          <button type="button" class="btn-caneca" data-respuesta="negro">Caneca Negra</button>
+          <button type="button" class="btn-caneca" data-respuesta="blanco">Caneca Blanca</button>
+        </div>
 
-        <button type="submit">Registrar aporte</button>
+        <div id="resultado-reto" class="tarjeta-caneca">
+          <p id="mensaje-reto">Selecciona una caneca para comprobar tu respuesta.</p>
+        </div>
+
+        <button type="button" id="btn-siguiente-reto" class="btn-secundario">Siguiente residuo</button>
+      </div>
+    </section>
+
+    <!-- Vista 4: Contacto y soporte -->
+    <section id="contacto">
+      <h2>Contacto y Soporte</h2>
+      <p>Comunícate con el equipo de Recicla Fácil para reportar contenedores llenos, solicitar soporte técnico o resolver dudas sobre los puntos ecológicos en La Candelaria / Centro de Bogotá.</p>
+
+      <div class="grid-info">
+        <article class="tarjeta-info">
+          <h3>Zona de cobertura</h3>
+          <p>La Candelaria y Centro de Bogotá (Puntos Ecológicos 01, 02 y 03 con monitoreo IoT e IA).</p>
+        </article>
+
+        <article class="tarjeta-info">
+          <h3>Horario de atención</h3>
+          <p>Lunes a viernes de 7:00 a. m. a 6:00 p. m. y sábados de 8:00 a. m. a 1:00 p. m.</p>
+        </article>
+
+        <article class="tarjeta-info">
+          <h3>Correo de soporte</h3>
+          <p>soporte@reciclafacil.com.co · Reportes de sensores, llenado o sugerencias comunitarias.</p>
+        </article>
+      </div>
+
+      <form id="form-contacto">
+        <div>
+          <label for="nombre-contacto">Nombre completo</label>
+          <input type="text" id="nombre-contacto" name="nombre" placeholder="Ej. Camila Gómez" required>
+        </div>
+
+        <div>
+          <label for="correo-contacto">Correo electrónico</label>
+          <input type="email" id="correo-contacto" name="correo" placeholder="correo@ejemplo.com" required>
+        </div>
+
+        <div>
+          <label for="asunto-contacto">Motivo del mensaje</label>
+          <select id="asunto-contacto" name="asunto">
+            <option value="Reporte de llenado o recolección">Reporte de llenado o recolección</option>
+            <option value="Falla en sensor o cámara IA">Falla en sensor o cámara IA</option>
+            <option value="Duda sobre separación de residuos">Duda sobre separación de residuos</option>
+            <option value="Sugerencia o alianza local">Sugerencia o alianza local</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="mensaje-contacto">Mensaje o ubicación del punto</label>
+          <textarea id="mensaje-contacto" name="mensaje" rows="4" placeholder="Indica el punto ecológico o cuéntanos tu consulta..." required></textarea>
+        </div>
+
+        <button type="submit">Enviar mensaje</button>
       </form>
+
+      <div id="respuesta-contacto" class="tarjeta-caneca oculto">
+        <h4 id="titulo-respuesta-contacto">Mensaje enviado</h4>
+        <p id="texto-respuesta-contacto"></p>
+      </div>
     </section>
 
   </main>
