@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Recicla Fácil | Gestión Inteligente de Residuos</title>
+  <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
 
@@ -22,10 +23,34 @@
     </ul>
   </nav>
 
-  <!-- Contenido principal único -->
-  <main id="inicio">
+  <!-- Contenido principal -->
+  <main>
 
-    <!-- Sección 1: Tabla de indicadores -->
+    <!-- Vista 1: Inicio -->
+    <section id="inicio">
+      <h2>Bienvenido a Recicla Fácil</h2>
+      <p>Plataforma para monitorear puntos ecológicos, consultar niveles de llenado y registrar depósitos de residuos aprovechables y no aprovechables.</p>
+
+      <h3>Guía interactiva de separación por caneca</h3>
+      <p>Selecciona un color para ver qué residuos corresponden:</p>
+
+      <div class="botones-caneca">
+        <button type="button" class="btn-caneca activa" data-caneca="blanco">Caneca Blanca</button>
+        <button type="button" class="btn-caneca" data-caneca="negro">Caneca Negra</button>
+        <button type="button" class="btn-caneca" data-caneca="verde">Caneca Verde</button>
+      </div>
+
+      <div id="detalle-caneca" class="tarjeta-caneca">
+        <h4 id="titulo-caneca">Residuos aprovechables (Blanco)</h4>
+        <p id="descripcion-caneca">Materiales limpios y secos que pueden reincorporarse a procesos productivos.</p>
+        <ul id="lista-caneca">
+          <li>Plástico (botellas PET, envases limpios).</li>
+          <li>Vidrio, metales, papel y cartón secos.</li>
+          <li>Evita depositar residuos húmedos o con restos de comida.</li>
+        </ul>
+      </div>
+    </section>
+    <!-- Vista 2: Tabla de indicadores -->
     <section id="indicadores">
       <h2>Indicadores de Recolección</h2>
       <table>
@@ -60,7 +85,7 @@
       </table>
     </section>
 
-    <!-- Sección 2: Formulario principal con validación nativa -->
+    <!-- Vista 3: Formulario principal con validación nativa -->
     <section id="registro">
       <h2>Registro de Depósito de Residuos</h2>
       <form action="#" method="post">
@@ -88,20 +113,11 @@
 
   </main>
 
-  <!-- Componente: Información complementaria -->
-  <aside>
-    <h3>Guía rápida de separación</h3>
-    <ul>
-      <li><strong>Blanco:</strong> Residuos aprovechables limpios (plástico, vidrio, metales, papel y cartón).</li>
-      <li><strong>Negro:</strong> Residuos no aprovechables.</li>
-      <li><strong>Verde:</strong> Residuos orgánicos aprovechables.</li>
-    </ul>
-  </aside>
-
   <!-- Componente: Pie de página -->
   <footer>
-    <p>&copy; 2026 Recicla Fácil — Proyecto Integrador Ingeniería de Sistemas.</p>
+    <p>&copy; 2026 Recicla Fácil</p>
   </footer>
 
+  <script src="js/app.js"></script>
 </body>
 </html>
